@@ -1,0 +1,184 @@
+/* 🌿 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #f9f4ec 0%, #e6e0d0 100%);
+  color: #745e54; /* 메인 텍스트 */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 🌅 상단 메뉴바 */
+.menu {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center; /* 중앙 정렬 */
+  z-index: 100;
+  height: 70px;
+  align-items: center;
+}
+
+.menu-bg {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(175, 161, 144, 0.65); /* #afa190 투명도 65% */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.menu-items {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  height: 70px;
+  margin: 0; /* 중앙 정렬이므로 여백 제거 */
+  z-index: 101;
+}
+
+.menu-items li {
+  margin: 0 25px; /* 좌우 간격 */
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  color: #745e54; /* 메뉴 텍스트 */
+  position: relative;
+  transition: color 0.3s;
+}
+
+.menu-items li::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #745e54; /* 메뉴 밑줄 */
+  transition: width 0.3s ease;
+}
+
+.menu-items li:hover {
+  color: #afa190;
+}
+
+.menu-items li:hover::after {
+  width: 100%;
+}
+
+/* 🍁 메인 컨텐츠 */
+.main-container {
+  text-align: center;
+  margin-top: 80px;
+  animation: fadeIn 1.2s ease-in;
+}
+
+h1 {
+  font-size: 3.4rem;
+  color: #745e54; /* 제목 색상 */
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  animation: floatTitle 3s ease-in-out infinite;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #afa190; /* 부연 설명 */
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
+
+/* ✨ 버튼 */
+button {
+  padding: 14px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  background-color: #afa190;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(175, 161, 144, 0.3);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background-color: #745e54;
+  box-shadow: 0 10px 20px rgba(116, 94, 84, 0.4);
+}
+
+/* 🍂 가을 낙엽 애니메이션 */
+.leaf {
+  position: absolute;
+  top: -50px;
+  width: 25px;
+  height: 25px;
+  background-image: url('../img/leaf.png');
+  background-size: cover;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 🌤️ 부드러운 등장 효과 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 타이틀 부유 효과 */
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 🌾 반응형 */
+
+/* 일반 태블릿 / 작은 화면 */
+@media (max-width: 768px) {
+  h1 { font-size: 2.4rem; }
+  .menu-items li { margin: 0 12px; font-size: 1rem; }
+  button { padding: 12px 28px; }
+}
+
+/* 아이폰 13 Air (390px 기준) */
+@media (max-width: 390px) {
+  .menu-items li { font-size: 13px; padding: 8px 4px; }
+  h1 { font-size: 26px; }
+  p { font-size: 14px; }
+  button { padding: 8px 18px; font-size: 14px; }
+}
+
+/* 아이폰 16 Pro Max (430px 기준) */
+@media (max-width: 430px) and (min-width: 391px) {
+  .menu-items li { font-size: 15px; padding: 9px 5px; }
+  h1 { font-size: 30px; }
+  p { font-size: 16px; }
+  button { padding: 10px 22px; font-size: 16px; }
+}
